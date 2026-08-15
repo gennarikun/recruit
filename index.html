@@ -1,665 +1,1266 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>求人募集 | 富士家</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+<head>
+<script>if(location.hostname==='gennarikun.github.io')document.write('<base href="/houtoutaiken.lp-web.net/">');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求人募集｜高菜先生の郷土料理体験教室 富士家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css?v=202607142156">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --fuji: #4a6b8a;
+    --fuji-light: #dde8f0;
+    --fuji-dark: #2c4a63;
+    --matcha: #5a7a4a;
+    --matcha-light: #e8f0e0;
+    --matcha-dark: #3a5a2e;
+    --sumi: #1a1a1a;
+    --washi: #f5f0e8;
+    --washi-warm: #ede5d4;
+    --noren: #c2392b;
+    --noren-light: #f5e0de;
+    --gold: #b8892a;
+    --gold-light: #f5e8cc;
+    --kiri: #7a8a94;
+    --white: #fff;
+    --serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+    --sans: 'Noto Sans JP', sans-serif;
+    --nav-h: 60px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--washi);
+    color: var(--sumi);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ======= TOP NAV (TOPサイトと同じ構造) ======= */
+  .site-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: #fff;
+    border-bottom: 1px solid #e0ddd6;
+    height: var(--nav-h);
+    display: flex;
+    align-items: stretch;
+  }
+  .site-nav-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .site-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .site-nav-logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+  .site-nav-logo-text {
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    color: var(--sumi);
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .site-nav-logo-text span {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--kiri);
+    font-weight: 400;
+  }
+  .site-nav-menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 0;
+    height: 100%;
+  }
+  .site-nav-menu li {
+    height: 100%;
+    position: relative;
+  }
+  .site-nav-menu > li > a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 0.85rem;
+    font-size: 0.78rem;
+    font-family: var(--serif);
+    color: var(--sumi);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    font-weight: 600;
+  }
+  .site-nav-menu > li > a:hover {
+    color: var(--noren);
+    border-bottom-color: var(--noren);
+  }
+  .site-nav-menu > li > a.active {
+    color: var(--noren);
+    border-bottom-color: var(--noren);
+  }
+  /* ドロップダウン */
+  .site-nav-menu li .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    border: 1px solid #e0ddd6;
+    border-top: 3px solid var(--noren);
+    min-width: 200px;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .site-nav-menu li:hover .dropdown { display: block; }
+  .site-nav-menu .dropdown a {
+    display: block;
+    padding: 0.6rem 1rem;
+    font-size: 0.76rem;
+    font-family: var(--serif);
+    color: var(--sumi);
+    text-decoration: none;
+    border-bottom: 1px solid #f0ede8;
+    transition: background 0.15s;
+  }
+  .site-nav-menu .dropdown a:hover { background: var(--washi); color: var(--noren); }
+  .site-nav-cta {
+    background: var(--noren);
+    color: white !important;
+    padding: 0.5rem 1.2rem !important;
+    font-size: 0.78rem !important;
+    border-bottom: none !important;
+    white-space: nowrap;
+    height: auto !important;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .site-nav-cta:hover { background: #a02e23 !important; border-bottom: none !important; }
+  .site-nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .site-nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--sumi);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  /* モバイルメニュー */
+  .site-nav-mobile {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0; bottom: 0;
+    background: #fff;
+    z-index: 999;
+    overflow-y: auto;
+    padding: 1rem 0 3rem;
+  }
+  .site-nav-mobile.open { display: block; }
+  .site-nav-mobile a {
+    display: block;
+    padding: 0.9rem 1.5rem;
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    color: var(--sumi);
+    text-decoration: none;
+    border-bottom: 1px solid #f0ede8;
+    font-weight: 600;
+  }
+  .site-nav-mobile a.sub { padding-left: 2.5rem; font-size: 0.82rem; font-weight: 400; color: var(--kiri); }
+  .site-nav-mobile a:hover { color: var(--noren); }
+  .site-nav-mobile-cta {
+    margin: 1.5rem 1.5rem 0;
+    background: var(--noren);
+    color: white !important;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    padding: 0.9rem !important;
+    border-bottom: none !important;
+    border-radius: 2px;
+    font-weight: 700 !important;
+  }
+
+  @media (max-width: 900px) {
+    .site-nav-menu { display: none; }
+    .site-nav-hamburger { display: flex; }
+  }
+
+  /* ======= HERO ======= */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: var(--fuji-dark);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: var(--nav-h);
+  }
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 50%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 50%);
+    background-size: 40px 40px;
+  }
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://houtoutaiken.lp-web.net/wp-content/uploads/2022/06/DSC05527-1024x683.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.18;
+  }
+  .hero-fuji {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    opacity: 0.06;
+  }
+  .hero-fuji svg { width: 100%; display: block; }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--serif);
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    color: var(--white);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.8rem;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-family: var(--serif);
+    letter-spacing: 0.05em;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--noren);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s;
+  }
+  .btn-primary:hover { background: #a02e23; }
+  .btn-secondary {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--serif);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-secondary:hover { color: white; border-color: white; }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ======= SECTIONS ======= */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-header { margin-bottom: 4rem; }
+  .section-label {
+    font-family: var(--serif);
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--sumi);
+  }
+  .section-title em { color: var(--fuji); font-style: normal; }
+  .section-desc {
+    color: var(--kiri);
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 2;
+  }
+
+  /* ======= APPEAL ======= */
+  .appeal-bg { background: var(--fuji-dark); color: white; }
+  .appeal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .appeal-item {
+    padding: 3.5rem 2.5rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .appeal-item:last-child { border-right: none; }
+  .appeal-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    margin-bottom: 0.75rem;
+  }
+  .appeal-num-unit { font-size: 1.2rem; }
+  .appeal-label {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+  .appeal-title { color: white; font-family: var(--serif); font-size: 1.05rem; margin-bottom: 0.3rem; }
+
+  /* ======= PHOTO STRIP ======= */
+  .photo-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: var(--sumi);
+  }
+  .photo-strip-item {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-strip-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.9);
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .photo-strip-item:hover img { filter: brightness(1); transform: scale(1.04); }
+  @media (max-width: 640px) { .photo-strip { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ======= FEATURES ======= */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .feature-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    border-top: 3px solid var(--fuji);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(44,74,99,0.12); }
+  .feature-card:nth-child(2) { border-top-color: var(--matcha); }
+  .feature-card:nth-child(3) { border-top-color: var(--noren); }
+  .feature-card:nth-child(4) { border-top-color: var(--gold); }
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    background: var(--fuji-light);
+    overflow: hidden;
+  }
+  .feature-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .feature-card:nth-child(2) .feature-icon { background: var(--matcha-light); }
+  .feature-card:nth-child(3) .feature-icon { background: var(--noren-light); }
+  .feature-card:nth-child(4) .feature-icon { background: var(--gold-light); }
+  .feature-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--sumi); }
+  .feature-text { color: var(--kiri); font-size: 0.9rem; line-height: 2; font-weight: 300; }
+
+  /* ======= JOBS ======= */
+  .jobs-bg { background: var(--washi-warm); }
+  .jobs-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .job-card {
+    background: var(--white);
+    padding: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-left: 4px solid var(--fuji);
+    position: relative;
+  }
+  .job-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .job-card:nth-child(2) { border-left-color: var(--matcha); }
+  .job-card:nth-child(3) { border-left-color: var(--noren); }
+  .job-card:nth-child(4) { border-left-color: var(--gold); }
+  .job-card:nth-child(5) { border-left-color: var(--fuji-dark); }
+  .job-card:nth-child(6) { border-left-color: var(--matcha-dark); }
+  .job-img {
+    width: 100%;
+    aspect-ratio: 16/7;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 1.2rem;
+  }
+  .job-location-badge { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .location-pill {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.7rem;
+    background: var(--fuji-light);
+    color: var(--fuji-dark);
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .job-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--sumi); }
+  .job-desc { color: var(--kiri); font-size: 0.85rem; font-weight: 300; line-height: 1.9; margin-bottom: 1.2rem; }
+  .job-tasks { list-style: none; }
+  .job-tasks li {
+    font-size: 0.83rem;
+    color: var(--sumi);
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--washi-warm);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-weight: 300;
+  }
+  .job-tasks li::before { content: '—'; color: var(--kiri); flex-shrink: 0; font-size: 0.75rem; margin-top: 0.1rem; }
+
+  /* ======= CONDITIONS ======= */
+  .conditions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--washi-warm);
+    border: 2px solid var(--washi-warm);
+    margin-top: 3rem;
+  }
+  .condition-label {
+    background: var(--fuji-dark);
+    color: rgba(255,255,255,0.85);
+    padding: 1.2rem 1.5rem;
+    font-family: var(--serif);
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+  }
+  .condition-value {
+    background: var(--white);
+    padding: 1.2rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--sumi);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+  }
+  .condition-value strong { color: var(--noren); font-family: var(--serif); font-size: 1.05rem; }
+
+  /* ======= LOCATIONS ======= */
+  .locations-bg { background: var(--sumi); }
+  .locations-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .location-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .location-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .location-card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+  .location-name { font-family: var(--serif); font-size: 1.3rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .location-type { font-size: 0.8rem; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; margin-bottom: 1.5rem; }
+  .location-info { list-style: none; }
+  .location-info li {
+    display: grid;
+    grid-template-columns: 5em 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+  }
+  .location-info li span:first-child { color: rgba(255,255,255,0.4); font-size: 0.78rem; letter-spacing: 0.05em; }
+
+  /* ======= FAQ ======= */
+  .faq-list { margin-top: 3rem; max-width: 720px; }
+  .faq-item { border-top: 1px solid var(--washi-warm); overflow: hidden; }
+  .faq-item:last-child { border-bottom: 1px solid var(--washi-warm); }
+  .faq-q {
+    padding: 1.4rem 0;
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--sumi);
+    user-select: none;
+  }
+  .faq-q .faq-icon {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--fuji);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--fuji);
+    font-size: 0.85rem;
+    transition: transform 0.3s, background 0.3s;
+  }
+  .faq-item.open .faq-icon { background: var(--fuji); color: white; transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--kiri); font-size: 0.9rem; line-height: 2; font-weight: 300; padding: 0; }
+  .faq-a-inner { padding: 0 0 1.4rem; }
+  .faq-item.open .faq-a { max-height: 200px; }
+
+  /* ======= FLOW ======= */
+  .flow-steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+  .flow-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem; left: 2rem; right: 2rem;
+    height: 2px;
+    background: linear-gradient(to right, var(--fuji-light), var(--fuji), var(--fuji-light));
+  }
+  .flow-step { flex: 1; text-align: center; position: relative; z-index: 1; padding: 0 1rem; }
+  .flow-num {
+    width: 4rem; height: 4rem;
+    border-radius: 50%;
+    background: var(--fuji-dark);
+    color: white;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-weight: 700;
+  }
+  .flow-title { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--sumi); }
+  .flow-text { font-size: 0.8rem; color: var(--kiri); font-weight: 300; line-height: 1.8; }
+
+  /* ======= CTA ======= */
+  .cta-bg { background: var(--noren); position: relative; overflow: hidden; }
+  .cta-bg::before {
+    content: '富士家';
+    position: absolute;
+    right: -1rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--serif);
+    font-size: 18rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .cta-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .cta-text-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); letter-spacing: 0.2em; margin-bottom: 0.75rem; font-family: var(--serif); }
+  .cta-title { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.5rem); color: white; font-weight: 700; line-height: 1.35; margin-bottom: 0.5rem; }
+  .cta-sub { color: rgba(255,255,255,0.65); font-size: 0.9rem; font-weight: 300; }
+  .cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .btn-white {
+    background: white;
+    color: var(--noren);
+    padding: 1rem 2.5rem;
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 700;
+    transition: opacity 0.2s;
+  }
+  .btn-white:hover { opacity: 0.9; }
+  .cta-tel { color: rgba(255,255,255,0.85); font-family: var(--serif); font-size: 1.4rem; letter-spacing: 0.05em; text-decoration: none; }
+  .cta-tel span { font-size: 0.75rem; display: block; color: rgba(255,255,255,0.55); letter-spacing: 0.15em; margin-bottom: 0.2rem; font-family: var(--sans); font-weight: 300; }
+
+  /* ======= VOLUNTEER ======= */
+  .volunteer-card {
+    background: var(--matcha-light);
+    border-left: 4px solid var(--matcha);
+    padding: 2.5rem;
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .volunteer-card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+  .volunteer-card h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--matcha-dark); margin-bottom: 0.75rem; }
+  .volunteer-card p { color: #3a5a2e; font-size: 0.9rem; font-weight: 300; line-height: 2; margin-bottom: 0.5rem; }
+  .volunteer-benefits { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .volunteer-pill { background: var(--matcha); color: white; font-size: 0.78rem; padding: 0.3rem 0.9rem; border-radius: 100px; font-family: var(--serif); }
+  @media (max-width: 640px) { .volunteer-card { grid-template-columns: 1fr; } }
+
+  /* ======= FOOTER ======= */
+  footer {
+    background: #111;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+  /* ======= FADE IN ======= */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ======= RESPONSIVE ======= */
+  @media (max-width: 640px) {
+    .flow-steps { flex-direction: column; align-items: center; }
+    .flow-steps::before { display: none; }
+    .flow-step { width: 100%; padding: 0; margin-bottom: 1.5rem; text-align: left; display: flex; gap: 1.2rem; align-items: flex-start; }
+    .flow-num { flex-shrink: 0; margin: 0; }
+    .conditions-grid { grid-template-columns: 1fr; }
+    .cta-inner { flex-direction: column; }
+    .appeal-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-775206818"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-775206818');
+</script>
+
 </head>
-  <body>
-    
-    <div class="lp-recruit-wrapper">
-      
-      <!-- ヘッダー・メインビジュアル -->
-      <header class="lp-recruit-hero">
-        <div class="lp-recruit-hero-overlay"></div>
-        <div class="lp-recruit-hero-content">
-          <div class="lp-recruit-hero-badge">河口湖・甲府エリア</div>
-          <h1 class="lp-recruit-hero-title">
-            <span class="lp-recruit-hero-sub">郷土料理体験教室 富士家</span>
-            <span class="lp-recruit-hero-main">一緒に働く<br class="sp-only">仲間を募集！</span>
-          </h1>
-          
-          <div class="lp-recruit-wage-display">
-            <span class="wage-label">時給</span>
-            <span class="wage-amount">1,100<span class="wage-unit">円</span>〜1,300<span class="wage-unit">円</span></span>
-          </div>
+<body>
 
-          <div class="lp-recruit-hero-tags">
-            <span class="tag-item"><i class="fa-solid fa-calendar-check"></i> 週1〜OK</span>
-            <span class="tag-item"><i class="fa-solid fa-wand-magic-sparkles"></i> 髪型・ネイル自由</span>
-            <span class="tag-item"><i class="fa-solid fa-graduation-cap"></i> 未経験大歓迎</span>
-            <span class="tag-item"><i class="fa-solid fa-tv"></i> テレビ出演多数</span>
-          </div>
-
-          <a href="#application-form" class="lp-recruit-btn lp-recruit-btn-hero">
-            今すぐ応募する <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </header>
-
-      <!-- ナビゲーションボタン -->
-      <div class="lp-recruit-nav-area">
-        <div class="nav-container">
-          <a href="#part-time" class="nav-choice-btn btn-parttime">
-            <i class="fa-solid fa-briefcase"></i> アルバイト希望の方
-          </a>
-          <a href="#volunteer" class="nav-choice-btn btn-volunteer">
-            <i class="fa-solid fa-hand-holding-heart"></i> ボランティア希望の方
-          </a>
+<!-- ======= TOP NAV (TOPと同じ構造) ======= -->
+<header id="header">
+  <div class="header-inner">
+    <a href="https://houtoutaiken.lp-web.net/" class="logo">郷土料理体験教室 富士家<span>FUJIYA EXPERIENCE — KAWAGUCHIKO</span></a>
+    <nav>
+      <div class="nav-drop-wrap">
+        <a href="/menu/">体験メニュー</a>
+        <div class="nav-drop">
+          <a href="/yoshidanoudon/">吉田のうどん体験</a>
+          <a href="/hoto/">ほうとう体験</a>
+          <a href="/soba/">忍野八海そば体験</a>
+          <a href="/ramen/">豚骨ラーメン体験</a>
+          <a href="/suridane/">すりだね作り体験</a>
         </div>
       </div>
+      <a href="/special-set/">藍染体験</a>
+      <a href="/menu/#tab-takeout">お土産体験</a>
+      <a href="/shitimi/">七味体験</a>
+      <a href="/launch/">団体ランチ</a>
+      <a href="/tour/">旅行会社様へ</a>
+      <a href="/voice/">お客様の声</a>
+      <a href="/access/">アクセス</a>
+      <a href="/contact" class="nav-cta">予約・お問い合わせ</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="nav-drawer" id="navDrawer">
+  <a href="/menu/">体験メニュー</a>
+  <a href="/yoshidanoudon/" style="padding-left:1.8rem;font-size:.78rem;">└ 吉田のうどん体験</a>
+  <a href="/hoto/" style="padding-left:1.8rem;font-size:.78rem;">└ ほうとう体験</a>
+  <a href="/soba/" style="padding-left:1.8rem;font-size:.78rem;">└ 忍野八海そば体験</a>
+  <a href="/ramen/" style="padding-left:1.8rem;font-size:.78rem;">└ 豚骨ラーメン体験</a>
+  <a href="/suridane/" style="padding-left:1.8rem;font-size:.78rem;">└ すりだね作り体験</a>
+  <a href="/special-set/">藍染体験</a>
+  <a href="/menu/#tab-takeout">お土産体験</a>
+  <a href="/shitimi/">七味体験</a>
+  <a href="/launch/">団体ランチ</a>
+  <a href="/tour/">旅行会社様へ</a>
+  <a href="/voice/">お客様の声</a>
+  <a href="/access/">アクセス</a>
+  <a href="/contact" class="drawer-cta">予約・お問い合わせ</a>
+</nav>
 
-      <div class="lp-recruit-container">
-        
-        <!-- 導入・特徴エリア -->
-        <section class="lp-recruit-section lp-recruit-intro">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">CONCEPT</span>
-            <span class="ja">あなたらしく働ける場所</span>
-          </h2>
-          <p class="lp-recruit-lead">
-            河口湖と甲府の<strong>【高菜先生の郷土料理体験教室 富士家】</strong>では、<br class="pc-only">
-            お店を盛り上げてくれるパート・アルバイトスタッフを大募集！<br>
-            「楽しく働く」をモットーに、あなたのライフスタイルを最優先します。
-          </p>
-          
-          <div class="lp-recruit-features-grid">
-            <div class="lp-recruit-feature-card">
-              <div class="icon-circle"><i class="fa-solid fa-clock"></i></div>
-              <h3>自由なシフト</h3>
-              <p>「週1だけ」「週末だけ」「学校帰り」など、あなたの予定に合わせてシフトを組めます。急な予定変更も相談しやすい環境です。</p>
-            </div>
-            <div class="lp-recruit-feature-card">
-              <div class="icon-circle"><i class="fa-solid fa-utensils"></i></div>
-              <h3>美味しいまかない</h3>
-              <p>お店の自慢のメニューなど、美味しいまかないが食べられます。一人暮らしの学生さんや、食費を節約したい方に大好評！</p>
-            </div>
-            <div class="lp-recruit-feature-card">
-              <div class="icon-circle"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-              <h3>おしゃれ自由</h3>
-              <p>髪型・髪色自由、ネイル・ピアスもOK！個性を大切にしながら、あなたらしくのびのびと働けます。</p>
-            </div>
-            <!-- Added TV Feature Card -->
-            <div class="lp-recruit-feature-card">
-              <div class="icon-circle"><i class="fa-solid fa-tv"></i></div>
-              <h3>テレビ出演多数</h3>
-              <p>有名テレビ番組や雑誌などのメディア取材が多数！芸能人も訪れる話題のお店なので、友達にも自慢できちゃうかも？</p>
-            </div>
-          </div>
-        </section>
+<!-- モバイルメニュー -->
+<div class="site-nav-mobile" id="mobile-menu">
+  <a href="https://houtoutaiken.lp-web.net/launch/">団体ほうとうランチ</a>
+  <a href="https://houtoutaiken.lp-web.net/tour/">旅行会社様向けのご案内</a>
+  <a href="https://houtoutaiken.lp-web.net/contact/">お申込み・アクセス</a>
+  <a href="https://houtoutaiken.lp-web.net/voice/">お客様の声・感想</a>
+  <a href="https://houtoutaiken.lp-web.net/menu/">各種体験メニュー・料金表</a>
+  <a href="https://houtoutaiken.lp-web.net/premium/" class="sub">山梨県プレミアム体験プラン</a>
+  <a href="https://houtoutaiken.lp-web.net/omiyage/" class="sub">お食事なし麺作り体験</a>
+  <a href="https://houtoutaiken.lp-web.net/special-set/" class="sub">染物体験セット</a>
+  <a href="https://houtoutaiken.lp-web.net/g/" class="sub">二郎系ラーメン作り体験</a>
+  <a href="https://event.fujiya-taiken.com/" target="_blank" rel="noopener">出張体験教室について</a>
+  <a href="https://houtoutaiken.lp-web.net/about-suridane/">お土産すりだね紹介</a>
+  <a href="https://houtoutaiken.lp-web.net/gallery/">ギャラリー</a>
+  <a href="https://houtoutaiken.lp-web.net/recruit/">求人募集</a>
+  <a href="https://houtoutaiken.lp-web.net/contact/" class="site-nav-mobile-cta">お申込み・お問い合わせ</a>
+</div>
 
-        <!-- 仕事内容セクション (id="part-time") -->
-        <section class="lp-recruit-section lp-recruit-jobs" id="part-time">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">JOB DESCRIPTION</span>
-            <span class="ja">お仕事内容</span>
-          </h2>
-          
-          <div class="lp-recruit-job-list">
-            <!-- 職種1 -->
-            <div class="lp-recruit-job-card">
-              <div class="job-img-col">
-                <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2020/11/富士家banner-1024x576.jpg" alt="郷土料理体験">
-              </div>
-              <div class="job-text-col">
-                <div class="location-badges">
-                  <span class="loc-badge kawaguchiko">河口湖</span>
-                  <span class="loc-badge kofu">甲府</span>
-                </div>
-                <h3 class="job-title">郷土料理体験インストラクター</h3>
-                <p class="job-desc">
-                  日本中、世界中から訪れる観光客のお客様に、山梨名物「ほうとう」作りなどを教えるお仕事です。
-                  「先生」と言ってもマニュアル完備で安心！未経験でもすぐに覚えられます。
-                </p>
-                <div class="job-points">
-                  <h4><i class="fa-solid fa-check"></i> 主な業務</h4>
-                  <ul>
-                    <li>お客様のお出迎え・接客</li>
-                    <li>体験の手順説明（粉をこねる〜麺を切る）</li>
-                    <li>会場の準備・片付け・配膳</li>
-                  </ul>
-                </div>
-                <div class="job-highlight">
-                  <i class="fa-solid fa-circle-info"></i> 英語が話せなくても翻訳ツールがあるから安心！
-                </div>
-              </div>
-            </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-bg-img"></div>
+  <div class="hero-fuji">
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="400,20 720,280 80,280" fill="white"/>
+      <polygon points="400,80 530,200 270,200" fill="white" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">高菜先生の郷土料理体験教室　採用情報</p>
+    <h1 class="hero-title">
+      富士山のふもとで<br><span>一緒に働きませんか</span>
+    </h1>
+    <p class="hero-sub">河口湖 ・ 週1日〜 ・ 未経験歓迎</p>
+    <div class="hero-tags">
+      <span class="hero-tag">時給1,100〜1,300円</span>
+      <span class="hero-tag">まかない無料</span>
+      <span class="hero-tag">髪型・ネイル自由</span>
+      <span class="hero-tag">シフト相談可</span>
+      <span class="hero-tag">65歳以上歓迎</span>
+      <span class="hero-tag">テレビ出演多数</span>
+    </div>
+    <div class="hero-cta">
+      <a href="tel:0506882580" class="btn-primary">今すぐ応募する</a>
+      <a href="#jobs" class="btn-secondary">お仕事内容を見る →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
 
-            <!-- 職種2 -->
-            <div class="lp-recruit-job-card">
-              <div class="job-img-col">
-                <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2023/01/DSC08882-1024x683.jpg" alt="染め物体験">
-              </div>
-              <div class="job-text-col">
-                <div class="location-badges">
-                  <span class="loc-badge kawaguchiko">河口湖</span>
-                  <span class="loc-badge kofu">甲府</span>
-                </div>
-                <h3 class="job-title">染め物体験インストラクター</h3>
-                <p class="job-desc">
-                  お客様と一緒に世界に一つだけの作品を作るサポートをします。
-                  色選びのアドバイスや手順のご案内など、クリエイティブなことが好きな方にピッタリ。
-                </p>
-                <div class="job-points">
-                  <h4><i class="fa-solid fa-check"></i> 主な業務</h4>
-                  <ul>
-                    <li>体験のご案内・接客</li>
-                    <li>材料の準備・片付け</li>
-                    <li>お会計・清掃</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+<!-- 写真ストリップ -->
+<div class="photo-strip">
+  <div class="photo-strip-item">
+    <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2022/06/DSC04855-1024x683.jpg" alt="体験風景">
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2022/06/DSC05527-1024x683.jpg" alt="体験風景">
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2024/04/375306_0-e1712490869576.jpg" alt="藍染め体験">
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2021/12/DSC02190-1024x683.jpg" alt="修学旅行">
+  </div>
+</div>
 
-            <!-- 職種3 -->
-            <div class="lp-recruit-job-card">
-              <div class="job-img-col">
-                <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2022/11/DSC00756-1024x683.jpg" alt="ホール・キッチン">
-              </div>
-              <div class="job-text-col">
-                <div class="location-badges">
-                  <span class="loc-badge kawaguchiko">河口湖</span>
-                  <span class="loc-badge kofu">甲府</span>
-                </div>
-                <h3 class="job-title">ホール・キッチン</h3>
-                <p class="job-desc">
-                  施設内で営業しているお食事処（吉田のうどん等）での業務です。
-                  体験教室のサポートと兼任も可能。接客スキルや調理スキルが身につきます。
-                </p>
-                <div class="job-points">
-                  <h4><i class="fa-solid fa-check"></i> 主な業務</h4>
-                  <ul>
-                    <li>オーダー・配膳</li>
-                    <li>簡単な調理補助・盛り付け</li>
-                    <li>洗い場・清掃</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+<!-- APPEAL -->
+<div class="appeal-bg">
+  <div class="appeal-grid">
+    <div class="appeal-item">
+      <div class="appeal-num">1,300<span class="appeal-num-unit">円</span></div>
+      <div class="appeal-title">最高時給</div>
+      <div class="appeal-label">スキルに応じて随時昇給</div>
+    </div>
+    <div class="appeal-item">
+      <div class="appeal-num">1<span class="appeal-num-unit">日〜</span></div>
+      <div class="appeal-title">週1日から</div>
+      <div class="appeal-label">ライフスタイルに合わせて</div>
+    </div>
+    <div class="appeal-item">
+      <div class="appeal-num">0<span class="appeal-num-unit">円</span></div>
+      <div class="appeal-title">まかない代</div>
+      <div class="appeal-label">自慢の郷土料理が毎日無料</div>
+    </div>
+    <div class="appeal-item">
+      <div class="appeal-num">多数<span class="appeal-num-unit"></span></div>
+      <div class="appeal-title">テレビ出演</div>
+      <div class="appeal-label">芸能人も訪れる話題のお店</div>
+    </div>
+  </div>
+</div>
 
-             <!-- 職種4 -->
-             <div class="lp-recruit-job-card">
-              <div class="job-img-col">
-                <img src="https://placehold.co/800x500/e0e0e0/888888?text=Kids+Academy" alt="キッズアカデミー">
-              </div>
-              <div class="job-text-col">
-                <div class="location-badges">
-                  <span class="loc-badge kofu">甲府</span>
-                </div>
-                <h3 class="job-title">キッズアカデミー運営</h3>
-                <p class="job-desc">
-                  子どもたちの学びと成長をサポートするアカデミーの運営スタッフ。
-                  学習のサポートやイベントの企画・運営など、子供好きの方におすすめです。
-                </p>
-                <div class="job-points">
-                  <h4><i class="fa-solid fa-check"></i> 主な業務</h4>
-                  <ul>
-                    <li>生徒の学習サポート</li>
-                    <li>教室の管理・受付</li>
-                    <li>イベント企画・運営補助</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+<!-- FEATURES -->
+<div class="section" id="features">
+  <div class="section-header fade-in">
+    <p class="section-label">働く理由</p>
+    <h2 class="section-title">富士家で働く<em>4つの魅力</em></h2>
+    <p class="section-desc">「楽しく働く」をモットーに、あなたのライフスタイルを最優先します。</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2022/06/DSC04950-1024x683.jpg" alt="">
+      </div>
+      <h3 class="feature-title">自由なシフト</h3>
+      <p class="feature-text">「週1だけ」「週末だけ」「学校帰り」など、あなたの予定に合わせてシフトを組めます。急な予定変更も相談しやすい環境です。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2022/06/DSC05062-1024x683.jpg" alt="">
+      </div>
+      <h3 class="feature-title">美味しいまかない</h3>
+      <p class="feature-text">お店自慢のほうとう・吉田のうどんなど、美味しいまかないが毎日食べられます。一人暮らしの学生さんや食費を節約したい方に大好評。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2024/04/375306_0-e1712490869576.jpg" alt="">
+      </div>
+      <h3 class="feature-title">おしゃれ自由</h3>
+      <p class="feature-text">髪型・髪色自由、ネイル・ピアスもOK。個性を大切にしながら、あなたらしくのびのびと働けます。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2021/12/DSC02191-1024x683.jpg" alt="">
+      </div>
+      <h3 class="feature-title">テレビ出演多数</h3>
+      <p class="feature-text">有名テレビ番組や雑誌などのメディア取材が多数。芸能人も訪れる話題のお店なので、友達にも自慢できちゃうかも？</p>
+    </div>
+  </div>
+</div>
 
-            <!-- 職種5 -->
-            <div class="lp-recruit-job-card">
-              <div class="job-img-col">
-                <img src="https://placehold.co/800x500/e0e0e0/888888?text=Cat+Cafe" alt="猫カフェ">
-              </div>
-              <div class="job-text-col">
-                <div class="location-badges">
-                  <span class="loc-badge kawaguchiko">河口湖</span>
-                </div>
-                <h3 class="job-title">猫カフェ運営</h3>
-                <p class="job-desc">
-                  併設された猫カフェでの運営スタッフです。
-                  可愛い猫ちゃんたちのお世話や、お客様の接客を担当していただきます。
-                </p>
-                <div class="job-points">
-                  <h4><i class="fa-solid fa-check"></i> 主な業務</h4>
-                  <ul>
-                    <li>猫のお世話（給餌・清掃）</li>
-                    <li>お客様のご案内・接客</li>
-                    <li>ドリンク提供・店舗管理</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- 募集要項テーブル -->
-        <section class="lp-recruit-section lp-recruit-requirements">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">REQUIREMENTS</span>
-            <span class="ja">募集要項・待遇</span>
-          </h2>
-          
-          <div class="lp-recruit-table-wrapper">
-            <dl class="lp-recruit-dl">
-              <div class="dl-row">
-                <dt>給与</dt>
-                <dd>
-                  <div class="wage-highlight">時給 1,100円 〜 1,300円</div>
-                  <p class="note">
-                    ※研修期間（最長3ヶ月）は時給 1,052円<br>
-                    ※能力や業務内容により随時昇給あり
-                  </p>
-                </dd>
-              </div>
-              <div class="dl-row">
-                <dt>勤務地</dt>
-                <dd>
-                  <div class="location-block">
-                    <div class="loc-header"><span class="loc-badge kawaguchiko">河口湖店</span> <strong>郷土料理体験教室 富士家</strong></div>
-                    <p>〒401-0301 山梨県南都留郡富士河口湖町船津3376-3<br>
-                    <small>（河口湖駅から徒歩12分 / 無料駐車場完備）</small></p>
-                  </div>
-                  <div class="location-block">
-                    <div class="loc-header"><span class="loc-badge kofu">甲府店</span> <strong>郷土料理体験教室 富士家（総合市民会館内）</strong></div>
-                    <p>〒400-0867 山梨県甲府市青沼3丁目5-44<br>
-                    <small>（南甲府駅から徒歩15分 / 無料駐車場完備）</small></p>
-                  </div>
-                </dd>
-              </div>
-              <div class="dl-row">
-                <dt>勤務時間</dt>
-                <dd>
-                  <strong>8:00 〜 17:00 の間で変動（シフト制）</strong>
-                  <p class="note">
-                    「週1日」「土日のみ」「平日のみ」など、ライフスタイルに合わせて相談可能です。
-                  </p>
-                </dd>
-              </div>
-              <div class="dl-row">
-                <dt>待遇・福利厚生</dt>
-                <dd>
-                  <ul class="benefit-list">
-                    <li>交通費支給（車の場合 1km 10円）</li>
-                    <li>美味しいまかない付き</li>
-                    <li>社員割引あり（体験・食事 20%OFF）</li>
-                    <li>髪型・髪色・ネイル・ピアス自由</li>
-                    <li>車・バイク通勤OK</li>
-                    <li>Wワーク（副業）OK</li>
-                    <li>正社員登用制度あり</li>
-                  </ul>
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
-        <!-- 採用フロー -->
-        <section class="lp-recruit-section lp-recruit-flow">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">FLOW</span>
-            <span class="ja">採用までの流れ</span>
-          </h2>
-          <div class="flow-steps">
-            <div class="step-item">
-              <div class="step-num">01</div>
-              <div class="step-content">
-                <h3>お申し込み</h3>
-                <p>応募フォーム、LINE、または<br>お電話にてご連絡ください。</p>
-              </div>
-            </div>
-            <div class="step-arrow"><i class="fa-solid fa-angle-right"></i></div>
-            <div class="step-item">
-              <div class="step-num">02</div>
-              <div class="step-content">
-                <h3>面接・見学</h3>
-                <p>店舗にて面接を行います。<br>お店の雰囲気も見学いただけます。</p>
-              </div>
-            </div>
-            <div class="step-arrow"><i class="fa-solid fa-angle-right"></i></div>
-            <div class="step-item">
-              <div class="step-num">03</div>
-              <div class="step-content">
-                <h3>採用！</h3>
-                <p>一緒に楽しく働きましょう！<br>勤務開始日はご相談ください。</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ボランティア募集セクション (id="volunteer") -->
-        <section class="lp-recruit-section lp-recruit-volunteer" id="volunteer">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">VOLUNTEER</span>
-            <span class="ja">ボランティア募集</span>
-          </h2>
-          
-          <div class="volunteer-container">
-            <h3 class="vol-catch">
-              週末は猫と遊びながら店番しませんか？<br>
-              <span class="highlight">絶品まかない無料！</span>
-            </h3>
-
-            <div class="vol-grid">
-              <div class="vol-item">
-                <div class="vol-icon"><i class="fa-solid fa-location-dot"></i></div>
-                <div class="vol-text">
-                  <h4>場所</h4>
-                  <p>保護猫カフェ アトリエ高菜先生</p>
-                </div>
-              </div>
-              <div class="vol-item">
-                <div class="vol-icon"><i class="fa-solid fa-list-check"></i></div>
-                <div class="vol-text">
-                  <h4>内容</h4>
-                  <p>お客様の案内、猫の見守り、簡単な掃除。</p>
-                  <p class="vol-sub-text">※お客さんがいない時間は、マンガを読んだりスマホを触ったり、自由に過ごしてOK！</p>
-                </div>
-              </div>
-              <div class="vol-item">
-                <div class="vol-icon"><i class="fa-solid fa-gift"></i></div>
-                <div class="vol-text">
-                  <h4>メリット</h4>
-                  <ul class="vol-list">
-                    <li>「マシマシ高菜先生食堂」のメニューから1食提供</li>
-                    <li>猫と遊び放題</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="vol-item">
-                <div class="vol-icon"><i class="fa-solid fa-circle-check"></i></div>
-                <div class="vol-text">
-                  <h4>条件</h4>
-                  <ul class="vol-list">
-                    <li>履歴書不要、面接なし（LINEで連絡するだけ）</li>
-                    <li>1回1時間〜OK</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="vol-actions">
-              <!-- アイコン削除、テキストのみ -->
-              <a href="#" class="lp-recruit-btn btn-line">
-                LINEで応募する
-              </a>
-              <a href="https://rentalspace.lp-web.net/weekend-staff" target="_blank" rel="noopener" class="lp-recruit-btn btn-sub">
-                ボランティアの様子をもっと詳しく見る <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- 職場の雰囲気（画像8枚に増量） -->
-        <section class="lp-recruit-section lp-recruit-atmosphere">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">ATMOSPHERE</span>
-            <span class="ja">職場の雰囲気</span>
-          </h2>
-          <p class="lp-recruit-lead center">
-            学生、主婦(夫)、フリーター、シニアまで。<br>
-            幅広い年代のスタッフが「自分らしく」活躍しています。
-          </p>
-
-          <div class="lp-recruit-gallery">
-            <div class="gallery-item"><img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2021/04/DSC3749-1024x683.jpg" alt="スタッフ風景"></div>
-            <div class="gallery-item"><img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2021/04/DSC3773-1024x683.jpg" alt="体験風景"></div>
-            <div class="gallery-item"><img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2021/05/203713.jpg" alt="お客様"></div>
-            <div class="gallery-item"><img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2021/04/DSC04855-1024x683.jpg" alt="店舗外観"></div>
-            <div class="gallery-item"><img src="https://placehold.co/600x400/fff3cd/a68b44?text=Cat+Cafe" alt="猫カフェ"></div>
-            <div class="gallery-item"><img src="https://placehold.co/600x400/e3f2fd/1565c0?text=Indigo+Dyeing" alt="染め物体験"></div>
-            <div class="gallery-item"><img src="https://placehold.co/600x400/fce4ec/ad1457?text=Kids+Academy" alt="キッズアカデミー"></div>
-            <div class="gallery-item"><img src="https://placehold.co/600x400/e8f5e9/2e7d32?text=Delicious+Meal" alt="まかない・食事"></div>
-          </div>
-        </section>
-
-        <!-- FAQ -->
-        <section class="lp-recruit-section lp-recruit-faq">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">Q&A</span>
-            <span class="ja">よくあるご質問</span>
-          </h2>
-          <div class="faq-grid">
-            <div class="faq-item">
-              <div class="faq-q">高齢者でも働けますか？</div>
-              <div class="faq-a">はい。弊社では65歳以上の高齢者の方も積極的に採用しております。</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">月2〜3回の勤務でもいいですか？</div>
-              <div class="faq-a">はい。予約状況に合わせて「忙しいこの日だけ…」というようにシフトを入れていただくことも可能です。</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">残業はありますか？</div>
-              <div class="faq-a">基本的に残業は禁止しておりますが、場合によってはお願いすることもあります。</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">正社員の募集はありますか？</div>
-              <div class="faq-a">はい。正社員も募集しておりますが、条件がございますので一度ご相談ください。</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">履歴書は必要ですか？</div>
-              <div class="faq-a">はい、面接の際は履歴書をご持参ください。</div>
-            </div>
-            <div class="faq-item">
-              <div class="faq-q">見学はできますか？</div>
-              <div class="faq-a">はい。見学も随時受け付けております。お気軽にご相談ください。</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 企業理念 -->
-        <section class="lp-recruit-section lp-recruit-philosophy">
-          <div class="philosophy-inner">
-            <h2 class="philosophy-title">企業理念</h2>
-            <div class="philosophy-logo">
-              <img src="https://houtoutaiken.lp-web.net/wp-content/uploads/2023/07/1_20230723_115208_0000.png" alt="Company Vision">
-            </div>
-            <p class="philosophy-catch">『Can be 〜私達はできる〜』</p>
-            <p class="philosophy-text">
-              私たちはクリエイティブな企業として、常に面白く斬新なサービス作りに挑戦し、<br class="pc-only">
-              お客様と地域に貢献します。
-            </p>
-            
-            <div class="value-grid">
-              <div class="value-card">
-                <div class="val-head">Cat</div>
-                <div class="val-sub">猫</div>
-                <div class="val-desc">猫を大切にし、<br>猫の素晴らしさを伝えます。</div>
-              </div>
-              <div class="value-card">
-                <div class="val-head">Authentic</div>
-                <div class="val-sub">本物</div>
-                <div class="val-desc">本物を追求し、<br>本質的なサービスを提供します。</div>
-              </div>
-              <div class="value-card">
-                <div class="val-head">New</div>
-                <div class="val-sub">新しい</div>
-                <div class="val-desc">常に新しい可能性を<br>模索します。</div>
-              </div>
-              <div class="value-card">
-                <div class="val-head">Entertainment</div>
-                <div class="val-sub">遊び</div>
-                <div class="val-desc">遊び心を忘れず、<br>お客様の笑顔を作ります。</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 店舗・アクセス情報 -->
-        <section class="lp-recruit-section lp-recruit-access">
-          <h2 class="lp-recruit-section-title">
-            <span class="en">ACCESS</span>
-            <span class="ja">店舗情報・アクセス</span>
-          </h2>
-          
-          <div class="lp-recruit-access-container">
-
-            <!-- 拠点1：河口湖本店 -->
-            <div class="access-card">
-              <div class="access-info-col">
-                <div class="access-header">
-                  <h3 class="access-title">河口湖本店</h3>
-                  <div class="access-brands">
-                    <span class="brand-tag">高菜先生の郷土料理体験教室 富士家 河口湖本店</span>
-                    <span class="brand-tag">マシマシ高菜先生 河口湖本店</span>
-                  </div>
-                </div>
-                <div class="access-body">
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-location-dot"></i></div>
-                    <div class="access-text">
-                      〒401-0301 山梨県南都留郡富士河口湖町船津3376-3
-                      <span class="access-note">（富士急行線 河口湖駅より徒歩12分）</span>
-                    </div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-phone"></i></div>
-                    <div class="access-text">050-6882-5580</div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-clock"></i></div>
-                    <div class="access-text">
-                      <div class="time-row"><span class="day-label">平日</span> 9:30〜18:00</div>
-                      <div class="time-row"><span class="day-label">土日祝</span> 9:00〜18:00</div>
-                    </div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
-                    <div class="access-text">不定休</div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-square-parking"></i></div>
-                    <div class="access-text">無料駐車場あり</div>
-                  </div>
-                </div>
-              </div>
-              <div class="access-map-col">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3246.687739506691!2d138.76678697626955!3d35.49925204481358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60195f265818982b%3A0x7706346740640960!2z44CSNDAxLTAzMDEg5bGx5qKo55yM5Y2X6YO955WZ6YOh5a-M5aOr5rKz5Y-j5rmW55S66Ii55rSlMzM3Ni0z!5e0!3m2!1sja!2sjp!4v1709600000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-              </div>
-            </div>
-
-            <!-- 拠点2：甲府店 -->
-            <div class="access-card">
-              <div class="access-info-col">
-                <div class="access-header">
-                  <h3 class="access-title">甲府店</h3>
-                  <div class="access-brands">
-                    <span class="brand-tag">高菜先生の郷土料理体験教室 富士家 甲府店</span>
-                    <span class="brand-tag">マシマシ高菜先生 甲府店</span>
-                    <span class="brand-tag">高菜先生キッズアカデミー</span>
-                  </div>
-                </div>
-                <div class="access-body">
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-location-dot"></i></div>
-                    <div class="access-text">
-                      〒400-0867 山梨県甲府市青沼3丁目5-44 レストラン内
-                      <span class="access-note">（身延線 南甲府駅より徒歩15分）</span>
-                    </div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-phone"></i></div>
-                    <div class="access-text">050-6882-5580</div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-bus"></i></div>
-                    <div class="access-text">
-                      甲府駅バスターミナルよりバスで「総合市民会館」または「太田町見付」下車
-                    </div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-clock"></i></div>
-                    <div class="access-text">
-                      <div class="time-row"><span class="day-label">平日</span> 10:00〜18:00</div>
-                    </div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
-                    <div class="access-text">火曜日・水曜日 定休</div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-square-parking"></i></div>
-                    <div class="access-text">無料駐車場あり</div>
-                  </div>
-                </div>
-              </div>
-              <div class="access-map-col">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3234.332306352011!2d138.57766327628173!3d35.66453997259273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601bf9ba046c8233%3A0x6a0904d60e70404c!2z55Sy5bqc5biC57eP5ZCI5biC5rCW5Lya6aCp!5e0!3m2!1sja!2sjp!4v1709600000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-              </div>
-            </div>
-
-            <!-- 拠点3：河口湖アトリエ -->
-            <div class="access-card">
-              <div class="access-info-col">
-                <div class="access-header">
-                  <h3 class="access-title">河口湖アトリエ・染め物体験教室・保護猫カフェ</h3>
-                  <div class="access-brands">
-                    <span class="brand-tag">インディゴ高菜先生</span>
-                    <span class="brand-tag">アトリエ高菜先生</span>
-                  </div>
-                </div>
-                <div class="access-body">
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-location-dot"></i></div>
-                    <div class="access-text">
-                      〒401-0301 山梨県南都留郡富士河口湖町船津3250-3
-                    </div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-phone"></i></div>
-                    <div class="access-text">050-6882-5580</div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-clock"></i></div>
-                    <div class="access-text">
-                      <div class="time-row"><span class="day-label">平日</span> 9:30〜18:00</div>
-                      <div class="time-row"><span class="day-label">土日祝</span> 9:00〜18:00</div>
-                    </div>
-                  </div>
-                  <div class="access-row">
-                    <div class="access-icon"><i class="fa-solid fa-square-parking"></i></div>
-                    <div class="access-text">無料駐車場あり</div>
-                  </div>
-                </div>
-              </div>
-              <div class="access-map-col">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3246.732483842187!2d138.76100207626945!3d35.49814404482502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60195f26e2e2a86f%3A0x1234567890abcdef!2z44CSNDAxLTAzMDEg5bGx5qKo55yM5Y2X6YO955WZ6YOh5a-M5aOr5rKz5Y-j5rmW55S66Ii55rSlMzI1MC0z!5e0!3m2!1sja!2sjp!4v1709600000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- 最終CTA -->
-        <div class="lp-recruit-cta-area" id="application-form">
-          <div class="cta-inner">
-            <h2 class="cta-heading">ご応募・見学のお問い合わせ</h2>
-            <p class="cta-desc">
-              まずは見学だけでも大歓迎です。<br>
-              少しでも気になったら、お気軽にご連絡ください！
-            </p>
-            <a href="https://houtoutaiken.lp-web.net/contact/" class="lp-recruit-btn lp-recruit-btn-large">
-              応募フォーム・お問い合わせ
-            </a>
-            <p class="cta-tel">
-              <i class="fa-solid fa-phone"></i> 050-6882-5580 <span class="tel-sub">(担当まで)</span>
-            </p>
-          </div>
+<!-- JOBS -->
+<div class="jobs-bg" id="jobs">
+  <div class="jobs-inner">
+    <div class="section-header fade-in">
+      <p class="section-label">募集職種</p>
+      <h2 class="section-title">あなたに合った<em>お仕事</em>を選べる</h2>
+      <p class="section-desc">体験教室・猫カフェ・キッズアカデミーなど、個性豊かな職種をご用意しています。</p>
+    </div>
+    <div class="jobs-grid">
+      <div class="job-card fade-in">
+        <img class="job-img" src="https://houtoutaiken.lp-web.net/wp-content/uploads/2022/06/DSC05032-1024x683.jpg" alt="ほうとう体験インストラクター">
+        <div class="job-location-badge">
+          <span class="location-pill">河口湖</span>
         </div>
+        <h3 class="job-title">郷土料理体験インストラクター</h3>
+        <p class="job-desc">日本中・世界中から訪れるお客様に、山梨名物「ほうとう」作りなどを教えるお仕事。マニュアル完備で未経験でも安心です。</p>
+        <ul class="job-tasks">
+          <li>お客様のお出迎え・接客</li>
+          <li>体験の手順説明（粉をこねる〜麺を切る）</li>
+          <li>会場の準備・片付け・配膳</li>
+        </ul>
+      </div>
+      <div class="job-card fade-in">
+        <img class="job-img" src="https://houtoutaiken.lp-web.net/wp-content/uploads/2024/04/LINE_ALBUM_藍染体験参加者素材_240410_3-1024x767.jpg" alt="染め物体験インストラクター">
+        <div class="job-location-badge">
+          <span class="location-pill">河口湖</span>
+        </div>
+        <h3 class="job-title">染め物体験インストラクター</h3>
+        <p class="job-desc">お客様と一緒に世界に一つだけの作品を作るサポート。色選びのアドバイスや手順のご案内など、クリエイティブなことが好きな方にピッタリ。</p>
+        <ul class="job-tasks">
+          <li>体験のご案内・接客</li>
+          <li>材料の準備・片付け</li>
+          <li>お会計・清掃</li>
+        </ul>
+      </div>
+      <div class="job-card fade-in">
+        <img class="job-img" src="https://houtoutaiken.lp-web.net/wp-content/uploads/2022/11/DSC00756.jpg" alt="ホール・キッチン">
+        <div class="job-location-badge">
+          <span class="location-pill">河口湖</span>
+        </div>
+        <h3 class="job-title">ホール・キッチン</h3>
+        <p class="job-desc">施設内で営業しているお食事処（吉田のうどん等）での業務。体験教室のサポートと兼任も可能で、接客・調理スキルが身につきます。</p>
+        <ul class="job-tasks">
+          <li>オーダー・配膳</li>
+          <li>簡単な調理補助・盛り付け</li>
+          <li>洗い場・清掃</li>
+        </ul>
+      </div>
+      <div class="job-card fade-in">
+        <img class="job-img" src="https://houtoutaiken.lp-web.net/img/kids.jpg" alt="キッズアカデミー">
+        <div class="job-location-badge">
+          <span class="location-pill">河口湖</span>
+        </div>
+        <h3 class="job-title">キッズアカデミー運営</h3>
+        <p class="job-desc">子どもたちの「やってみたい！」を形にする職業体験アカデミーの運営スタッフ。子どもたちの成長を見守るやりがいのあるお仕事です。</p>
+        <ul class="job-tasks">
+          <li>職業体験プログラムの進行補助</li>
+          <li>子供スタッフのサポート</li>
+          <li>受付・準備・イベント運営補助</li>
+        </ul>
+      </div>
+      <div class="job-card fade-in">
+        <img class="job-img" src="https://houtoutaiken.lp-web.net/wp-content/uploads/2025/01/LINE_ALBUM_猫カフェ写真_250124_4-1024x768.jpg" alt="猫カフェ">
+        <div class="job-location-badge">
+          <span class="location-pill">河口湖</span>
+        </div>
+        <h3 class="job-title">猫カフェ運営</h3>
+        <p class="job-desc">併設された保護猫カフェでの運営スタッフ。可愛い猫ちゃんたちのお世話や、お客様の接客を担当していただきます。</p>
+        <ul class="job-tasks">
+          <li>猫のお世話（給餌・清掃）</li>
+          <li>お客様のご案内・接客</li>
+        </ul>
+      </div>
+     
+    </div>
 
+    <!-- VOLUNTEER -->
+    <div class="volunteer-card fade-in">
+ <h1>猫カフェボランティア募集</h1>
+      <img class="volunteer-card-img" src="https://houtoutaiken.lp-web.net/wp-content/uploads/2025/01/LINE_ALBUM_猫カフェ写真_250124_4-1024x768.jpg" alt="猫カフェボランティア">
+      <div>
+        <h3>週末は猫と遊びながら店番しませんか？</h3>
+        <p>履歴書不要・面接なし（LINEで連絡するだけ）。1回1時間〜OKです。</p>
+        <p>保護猫カフェ アトリエ高菜先生にて、お客様案内・猫の見守り・簡単な清掃をお願いします。お客さんがいない時間は自由にお過ごしください。</p>
+        <div class="volunteer-benefits">
+          <span class="volunteer-pill">まかない1食無料</span>
+          <span class="volunteer-pill">猫と遊び放題</span>
+          <span class="volunteer-pill">履歴書不要</span>
+          <span class="volunteer-pill">1時間〜OK</span>
+        </div>
       </div>
     </div>
-    
-    <!-- フローティング応募ボタン -->
-    <a href="https://houtoutaiken.lp-web.net/contact/" class="lp-recruit-floating-btn">
-      <span class="icon"><i class="fa-regular fa-envelope"></i></span>
-      <span class="text">応募する</span>
-    </a>
+  </div>
+</div>
 
-  </body>
+<!-- CONDITIONS -->
+<div class="section" id="conditions">
+  <div class="section-header fade-in">
+    <p class="section-label">募集要項</p>
+    <h2 class="section-title">給与・<em>待遇</em>について</h2>
+  </div>
+  <div class="conditions-grid fade-in">
+    <div class="condition-label">給与</div>
+    <div class="condition-value"><strong>時給 1,100〜1,300円</strong>&nbsp; ※研修期間（最長3ヶ月）は1,052円。能力・業務内容により随時昇給。</div>
+    <div class="condition-label">勤務時間</div>
+    <div class="condition-value">8:00〜17:00 の間でシフト制。週1日・土日のみ・平日のみなど相談可。</div>
+    <div class="condition-label">交通費</div>
+    <div class="condition-value">支給あり（車の場合 1km = 10円）</div>
+    <div class="condition-label">その他待遇</div>
+    <div class="condition-value">まかない付き / 社員割引20%OFF / 髪型・ネイル自由 / 車・バイク通勤OK / Wワーク可 / 正社員登用制度あり</div>
+    <div class="condition-label">応募条件</div>
+    <div class="condition-value">未経験歓迎・65歳以上歓迎。英語不問。履歴書は面接時にご持参ください。</div>
+  </div>
+</div>
+
+<!-- FLOW -->
+<div class="section">
+  <div class="section-header fade-in">
+    <p class="section-label">採用の流れ</p>
+    <h2 class="section-title">ご応募から採用まで</h2>
+  </div>
+  <div class="flow-steps fade-in">
+    <div class="flow-step">
+      <div class="flow-num">01</div>
+      <div>
+        <p class="flow-title">お申し込み</p>
+        <p class="flow-text">LINEまたはお電話にてお気軽にご連絡ください。見学だけでも大歓迎です。</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">02</div>
+      <div>
+        <p class="flow-title">面接・見学</p>
+        <p class="flow-text">店舗にて面接を行います。お店の雰囲気もご確認いただけます。</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">03</div>
+      <div>
+        <p class="flow-title">採用決定</p>
+        <p class="flow-text">勤務開始日はご相談ください。一緒に楽しく働きましょう！</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATIONS (河口湖のみ) -->
+<div class="locations-bg" id="locations">
+  <div class="locations-inner">
+    <div class="section-header fade-in">
+      <p class="section-label" style="color: var(--gold);">勤務地</p>
+      <h2 class="section-title" style="color: white;">店舗・<em style="color: var(--gold);">アクセス</em>情報</h2>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card fade-in">
+        <img class="location-card-img" src="https://houtoutaiken.lp-web.net/wp-content/uploads/2021/04/DSC04855-1024x683.jpg" alt="富士家本店">
+        <p class="location-name">富士家 富士吉田河口湖店</p>
+        <p class="location-type">ほうとう体験教室・本店</p>
+        <ul class="location-info">
+          <li><span>住所</span><span>山梨県南都留郡富士河口湖町船津3376-3</span></li>
+          <li><span>最寄駅</span><span>富士急行線 河口湖駅（徒歩12分）</span></li>
+          <li><span>駐車場</span><span>無料駐車場完備（大型バス2台可）</span></li>
+          <li><span>営業時間</span><span>9:30〜20:00（最終入店18:00）</span></li>
+          <li><span>定休日</span><span>不定休</span></li>
+        </ul>
+      </div>
+      <div class="location-card fade-in">
+        <img class="location-card-img" src="https://houtoutaiken.lp-web.net/img/aizome.jpg" alt="富士家店舗外観">
+        <p class="location-name">天然染め物体験教室 インディゴ高菜先生</p>
+        <p class="location-type">染め物体験・河口湖</p>
+        <ul class="location-info">
+          <li><span>住所</span><span>山梨県南都留郡富士河口湖町船津3250-3</span></li>
+          <li><span>駐車場</span><span>無料駐車場完備</span></li>
+          <li><span>営業時間</span><span>10:00〜18:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section" id="faq">
+  <div class="section-header fade-in">
+    <p class="section-label">よくある質問</p>
+    <h2 class="section-title">お気軽に<em>ご質問ください</em></h2>
+  </div>
+  <div class="faq-list fade-in">
+    <div class="faq-item">
+      <div class="faq-q">高齢者でも働けますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">はい。弊社では65歳以上の方も積極的に採用しております。年齢を問わず、意欲のある方を歓迎しています。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">月2〜3回の勤務でもいいですか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">はい。予約状況に合わせて「忙しいこの日だけ…」というようにシフトを入れていただくことも可能です。お気軽にご相談ください。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">残業はありますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">基本的に残業は禁止しておりますが、場合によってはお願いすることもあります。プライベートの時間を大切にできる環境です。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">正社員の募集はありますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">はい。正社員も募集しておりますが、条件がございますので一度ご相談ください。アルバイトから正社員登用の実績もあります。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">履歴書は必要ですか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">面接の際は履歴書をご持参ください。なお、ボランティアの場合は履歴書不要・面接なしで、LINEでご連絡いただくだけでOKです。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">見学はできますか？<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">はい。見学も随時受け付けております。まずは雰囲気を見てみたいという方も、お気軽にご連絡ください。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-bg">
+  <div class="cta-inner">
+    <div>
+      <p class="cta-text-label">JOIN US</p>
+      <h2 class="cta-title">まずは見学だけでも<br>大歓迎です。</h2>
+      <p class="cta-sub">少しでも気になったら、お気軽にご連絡ください。</p>
+    </div>
+    <div class="cta-actions">
+      <a href="tel:0506882580" class="btn-white">今すぐ応募する</a>
+      <a href="tel:0506882580" class="cta-tel">
+        <span>採用担当まで</span>
+        050-6882-5580
+      </a>
+      <p style="color: rgba(255,255,255,0.4); font-size: 0.75rem;">24時間受付 / 見学・相談も歓迎</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (TOPと同じ構造) -->
+<footer>
+  <p style="margin-bottom:0.75rem; font-family: var(--serif); font-size: 0.95rem; color: rgba(255,255,255,0.5);">高菜先生の郷土料理体験教室 富士家</p>
+  <nav style="margin-bottom: 1rem;">
+    <a href="https://houtoutaiken.lp-web.net/launch/" style="margin: 0 0.8rem;">団体ほうとうランチ</a>
+    <a href="https://houtoutaiken.lp-web.net/tour/" style="margin: 0 0.8rem;">旅行会社様向けのご案内</a>
+    <a href="https://houtoutaiken.lp-web.net/contact/" style="margin: 0 0.8rem;">お申込み・アクセス</a>
+    <a href="https://houtoutaiken.lp-web.net/voice/" style="margin: 0 0.8rem;">お客様の声</a>
+    <a href="https://houtoutaiken.lp-web.net/menu/" style="margin: 0 0.8rem;">体験メニュー・料金表</a>
+    <a href="https://houtoutaiken.lp-web.net/gallery/" style="margin: 0 0.8rem;">ギャラリー</a>
+    <a href="https://houtoutaiken.lp-web.net/recruit/" style="margin: 0 0.8rem;">求人募集</a>
+  </nav>
+  <p>〒401-0301 山梨県南都留郡富士河口湖町船津3376-3&nbsp;&nbsp;|&nbsp;&nbsp;<a href="tel:0506882580">050-6882-5580</a></p>
+  <p style="margin-top: 1rem;">Copyright &copy; 河口湖の郷土料理ほうとう・そば作り＆<span style="white-space:nowrap">服染め体験教室【富士家】</span>All Rights Reserved.</p>
+</footer>
+
+<script>
+  // ハンバーガーメニュー
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // フェードイン
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
 </html>
